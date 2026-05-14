@@ -58,3 +58,27 @@ AI Service:
 3. Boa UX
 4. Código limpo
 5. Escalabilidade
+
+# Workflow obrigatório
+
+Antes de alterar código:
+1. analisar os arquivos relacionados
+2. explicar o plano
+3. listar arquivos afetados
+4. implementar em etapas pequenas
+5. explicar como testar
+6. evitar refatorações desnecessárias
+
+## Arquitetura
+
+Este projeto faz parte do ecossistema:
+
+https://github.com/dmm76/copacabana-ecosystem
+
+Consultar quando necessário:
+- ARCHITECTURE.md
+- API-STANDARDS.md
+- SECURITY-GUIDELINES.md
+- PAYMENT-ARCHITECTURE.md
+- BACKEND-GUIDELINES.md
+- FRONTEND-GUIDELINES.md
