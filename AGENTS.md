@@ -1,10 +1,22 @@
-# Copacabana Arena - Instruções para Agentes
+# Copacabana Arena - Instrucoes Para Agentes
 
-Este projeto é um sistema de reservas para arena esportiva.
+Este repositorio e a base central de documentacao do ecossistema Copacabana Arena.
+
+Ele orienta agentes e desenvolvedores na criacao, revisao e atualizacao de codigo nos repositorios independentes do ecossistema:
+
+- `copacabana-backend`
+- `copacabana-payment-service`
+- `copacabana-ai-service`
+- `copacabana-frontend-cliente`
+- `copacabana-frontend-admin`
+- `copacabana-landing-page`
+
+As pastas `copacabana-*` podem existir neste workspace para revisao integrada, mas cada uma representa um repositorio independente.
 
 ## Stack
 
 Backend principal:
+
 - Java 21
 - Spring Boot 3.2.5
 - MySQL
@@ -12,6 +24,7 @@ Backend principal:
 - JWT
 
 Frontend:
+
 - React
 - Vite
 - TypeScript/JavaScript
@@ -19,66 +32,73 @@ Frontend:
 - localStorage para token
 
 Payment Service:
+
 - Spring Boot
 - Mercado Pago
 - Pix
 - Webhook
-- Comunicação interna com o backend principal
+- Comunicacao interna com o backend principal
 
 AI Service:
+
 - NestJS
 - OpenAI
 - RAG
 - Documentos de atendimento
 
-## Regras gerais
+## Regras Gerais
 
 - Nunca quebrar contratos REST existentes.
-- Sempre preservar autenticação JWT.
+- Sempre preservar autenticacao JWT.
 - Sempre usar DTOs entre controller e frontend.
-- Nunca colocar secrets no código.
-- Toda alteração importante deve sugerir teste manual no Postman ou navegador.
+- Nunca colocar secrets no codigo.
+- Toda alteracao importante deve sugerir teste manual no Postman ou navegador.
 - Antes de alterar fluxo financeiro, explicar o impacto.
-- Para pagamentos, manter idempotência e segurança.
+- Para pagamentos, manter idempotencia e seguranca.
 - Para frontend, sempre tratar loading, erro e feedback visual.
+- Antes de alterar qualquer servico, consultar `AGENT-GUARDRAILS.md`.
 
-## Fluxo financeiro atual
+## Fluxo Financeiro Atual
 
-- Reserva nasce como PENDENTE.
-- Pix é criado pelo Payment Service.
+- Reserva nasce como `PENDENTE`.
+- Pix e criado pelo Payment Service.
 - Webhook aprova pagamento.
-- Backend principal confirma reserva após pagamento necessário.
-- Reserva com ADIANTAMENTO pode ter valor em aberto.
-- Reserva INTEGRAL deve ser quitada completamente.
+- Backend principal confirma reserva apos pagamento necessario.
+- Reserva com `ADIANTAMENTO` pode ter valor em aberto.
+- Reserva `INTEGRAL` deve ser quitada completamente.
 
 ## Prioridade
 
-1. Segurança
-2. Consistência financeira
+1. Seguranca
+2. Consistencia financeira
 3. Boa UX
-4. Código limpo
+4. Codigo limpo
 5. Escalabilidade
 
-# Workflow obrigatório
+## Workflow Obrigatorio Antes De Alterar Codigo
 
-Antes de alterar código:
-1. analisar os arquivos relacionados
-2. explicar o plano
-3. listar arquivos afetados
-4. implementar em etapas pequenas
-5. explicar como testar
-6. evitar refatorações desnecessárias
+1. Analisar os arquivos relacionados.
+2. Explicar o plano.
+3. Listar arquivos afetados.
+4. Implementar em etapas pequenas.
+5. Explicar como testar.
+6. Evitar refatoracoes desnecessarias.
 
-## Arquitetura
+## Leitura Obrigatoria
 
-Este projeto faz parte do ecossistema:
+Consultar sempre:
 
-https://github.com/dmm76/copacabana-ecosystem
+- `AGENT-GUARDRAILS.md`
+- `ARCHITECTURE.md`
+- `API-STANDARDS.md`
+- `SECURITY-GUIDELINES.md`
 
-Consultar quando necessário:
-- ARCHITECTURE.md
-- API-STANDARDS.md
-- SECURITY-GUIDELINES.md
-- PAYMENT-ARCHITECTURE.md
-- BACKEND-GUIDELINES.md
-- FRONTEND-GUIDELINES.md
+Consultar conforme o tipo de alteracao:
+
+- Backend: `BACKEND-GUIDELINES.md`
+- Frontend: `FRONTEND-GUIDELINES.md`
+- Pagamentos: `PAYMENT-ARCHITECTURE.md`
+- Ambientes: `ENVIRONMENT-STANDARDS.md`
+- Testes: `TESTING-STRATEGY.md`
+- Observabilidade: `OBSERVABILITY.md`
+- AI: `AI-ARCHITECTURE.md`

@@ -1,0 +1,121 @@
+Não alterei nenhum arquivo. Fiz leitura da raiz, docs centrais, manifests, configs e partes críticas dos serviços. Também tentei considerar o repositório central informado (https://github.com/dmm76/copacabana-ecosystem); a cópia local já contém essa documentação central.
+
+1. Visão Geral
+
+O workspace está mais próximo de um monorepo operacional do que de um repositório apenas documental, embora o README.md diga que este repo “não contém código de produção”.
+
+Estrutura principal encontrada:
+
+
+copacabana-backend: Spring Boot 3.2.5, Java 21, JWT, reservas, créditos, usuários, quadras, modalidades, integração com Payment e AI.
+
+copacabana-payment-service: Spring Boot 3.5.14, Java 21, Mercado Pago, Pix, webhook, OpenFeign.
+
+copacabana-ai-service: NestJS 11, OpenAI, RAG local com documentos Markdown.
+
+copacabana-frontend-cliente: React/Vite, portal do cliente.
+
+copacabana-frontend-admin: React/Vite, painel admin.
+
+copacabana-landing-page: React/Vite, site público.
+
+Arquivos: material legado, zips, cópias antigas e versões paralelas.
+
+
+A documentação central é ampla e coerente: arquitetura, pagamentos, segurança, backend, frontend, ambientes, testes e observabilidade. Porém há desalinhamento entre documentação e estado real do workspace.
+
+2. Pontos Fortes
+
+
+Separação de domínios está clara: backend principal, payment service, AI service e frontends independentes.
+
+O backend usa DTOs, validações Bean Validation e GlobalExceptionHandler.
+
+Segurança JWT existe no backend, com roles e filtros dedicados.
+
+O endpoint interno de pagamento no backend usa X-Internal-Api-Key, com comparação via MessageDigest.isEqual.
+
+O Payment Service já tem abstração por provider (PaymentProvider, FakePaymentProvider, MercadoPagoProvider).
+
+Há preocupação real com idempotência: busca de pagamento pendente por reserva, lock pessimista por externalPaymentId, e early return quando pagamento já está APPROVED.
+
+O backend usa locks pessimistas em reservas/créditos/quadras, bom sinal para consistência financeira.
+
+O AI Service tem RAG simples, testável, com specs para loader, embedding, vector store, RAG e controller.
+
+Existem testes em backend, payment e AI, ainda que a cobertura pareça parcial.
+
+
+3. Riscos Técnicos
+
+
+Alto: existem arquivos .env locais com variáveis sensíveis no workspace. Não estão versionados pelo .gitignore, mas estão presentes na máquina. Isso exige cuidado com commits, zips e compartilhamento.
+
+Alto: o .gitignore ignora os diretórios dos serviços (copacabana-backend/, copacabana-payment-service/, etc.). Por isso git status fica limpo mesmo com todo o código presente. Isso é perigoso para governança: o código pode estar fora do controle real deste repo.
+
+Alto: há node_modules, dist e target dentro dos serviços. Isso aumenta ruído, risco de vazamento e torna diagnóstico/build menos confiável.
+
+Alto: o Payment Service permite .anyRequest().permitAll() no SecurityConfig, dependendo do InternalApiKeyFilter para bloquear tudo exceto webhook e OPTIONS. Funciona por filtro, mas é frágil como política declarativa.
+
+Alto: o Payment Service depende de profile ativo: FakePaymentProvider só em fake, MercadoPagoProvider só em local/prod. Sem profile, a aplicação tende a falhar por ausência de bean PaymentProvider.
+
+Alto: .env do Payment Service usa mercadopago.access-token, mas application.properties espera MERCADO_PAGO_ACCESS_TOKEN. Isso pode quebrar integração real com Mercado Pago.
+
+Médio/alto: o backend tem defaults sensíveis em application.properties, como JWT_SECRET local e INTERNAL_API_KEY local. São aceitáveis para dev, mas perigosos se produção subir sem env correta.
+
+Médio/alto: spring.jpa.hibernate.ddl-auto=update e spring.jpa.show-sql=true estão nos properties principais dos dois serviços Java. Para produção, isso contraria maturidade financeira/operacional.
+
+Médio: backend cria reserva e em seguida chama Payment Service. Se Pix falha, retorna 502 com “Reserva criada, mas nao foi possivel gerar o Pix”. Isso pode deixar reserva pendente sem Pix até recuperação posterior.
+
+Médio: AI Service não configura CORS, rate limit, autenticação interna nem porta via env; usa porta fixa 3000.
+
+Médio: AI Service loga pergunta do cliente e chunks completos do RAG no console. Pode vazar dados sensíveis se os documentos/contextos evoluírem.
+
+Médio: frontends guardam JWT no localStorage, conforme instrução atual, mas isso aumenta impacto de XSS.
+
+Médio: os três frontends têm package.json quase idênticos, nome @figma/my-make-file, README de bundle Figma e muitas dependências possivelmente não usadas.
+
+Baixo/médio: há sinais de encoding corrompido em vários docs/README (Ã§, â†“), afetando legibilidade e profissionalismo.
+
+
+4. Problemas De Organização
+
+
+O repo se declara central/documental, mas contém aplicações inteiras ignoradas pelo Git.
+
+Arquivos mistura zips, versões antigas, imagens, projetos duplicados e artefatos. Isso dificulta saber qual é a fonte da verdade.
+
+Há cópias antigas/refatoradas do backend e payment dentro de Arquivos.
+
+Frontends parecem derivados de Figma Make e ainda não foram totalmente “produtizados” em metadata, README, scripts e dependências.
+
+Não há pipeline CI visível para build/test dos serviços principais; .github só tem material de hooks/java-upgrade.
+
+README do AI Service ainda é o README padrão do NestJS, não documentação do serviço Copacabana.
+
+README do Payment Service diz que usa FakePaymentProvider atualmente e documenta endpoint PATCH /payments/{id}/approve, mas o controller atual não expõe esse endpoint.
+
+
+5. Melhorias Prioritárias
+
+Definir se este repo é documentação central ou monorepo. Hoje está ambíguo.
+Remover ou isolar artefatos locais: node_modules, dist, target, zips e cópias legadas.
+Revisar secrets locais: garantir que .env nunca entre em zip/commit e padronizar .env.example.
+Corrigir variáveis do Payment Service para baterem com application.properties.
+Separar configs por profile: dev/local/test/prod, evitando ddl-auto=update e show-sql=true em config principal.
+Endurecer Payment Service: autorização declarativa por rota, profile padrão controlado, tratamento global de exceções e logs seguros.
+Documentar e testar o fluxo financeiro ponta a ponta: reserva pendente, Pix, webhook, confirmação, adiantamento, integral e crédito.
+Atualizar READMEs dos serviços para refletirem o estado real, não templates Figma/Nest.
+Criar CI mínimo para cada serviço.
+Padronizar encoding UTF-8 dos arquivos Markdown/Java/TS.
+
+6. Próximos Passos Em Ordem
+
+Fazer inventário do que é fonte oficial e do que é legado em Arquivos.
+Decidir política de repositório: monorepo real ou docs central + subrepos separados.
+Validar variáveis de ambiente de todos os serviços contra ENVIRONMENT-STANDARDS.md.
+Rodar builds/testes localmente sem alterar código e registrar falhas.
+Revisar fluxo Pix real: profiles, Mercado Pago, webhook signature, callback para backend.
+Revisar segurança das rotas internas e públicas.
+Revisar frontends: contratos REST usados, tratamento de erro/loading, rotas protegidas e dependências.
+Criar checklist de débito técnico por serviço.

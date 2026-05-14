@@ -6,6 +6,9 @@ This repository documents the architecture, standards, flows, guidelines and tec
 
 > This repository does not contain production code.  
 > Its purpose is to centralize technical knowledge, architectural decisions and development standards.
+> It is also the main guidance source for AI agents and developers when creating, reviewing or updating code in the independent Copacabana Arena repositories.
+
+Every `copacabana-*` service is an independent repository with its own lifecycle. Copies of those services may exist locally in this workspace only for integrated documentation, technical review and ecosystem alignment.
 
 ---
 
@@ -346,6 +349,7 @@ AI agents follow the rules defined in:
 ```text
 AGENTS.md
 .agents/
+AGENT-GUARDRAILS.md
 ```
 
 All agents must:
@@ -355,6 +359,8 @@ All agents must:
 - explain impacts
 - suggest tests
 - prioritize security and consistency
+
+Before changing any independent service repository, agents must read the required documentation listed in `AGENT-GUARDRAILS.md` for the type of change being made.
 
 ---
 
