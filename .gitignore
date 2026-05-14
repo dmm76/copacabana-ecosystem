@@ -1,0 +1,99 @@
+# =========================
+# ENVIRONMENT FILES
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# NODE
+# =========================
+node_modules/
+dist/
+build/
+coverage/
+
+# =========================
+# JAVA / SPRING
+# =========================
+target/
+*.class
+*.jar
+*.war
+
+# =========================
+# LOGS
+# =========================
+logs/
+*.log
+
+# =========================
+# IDEs
+# =========================
+.vscode/
+.idea/
+*.iml
+
+# =========================
+# OS FILES
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# TEMP FILES
+# =========================
+tmp/
+temp/
+.cache/
+
+# =========================
+# LOCAL CONFIG
+# =========================
+application-local.yml
+application-local.properties
+
+# =========================
+# PYTHON
+# =========================
+__pycache__/
+*.pyc
+
+# =========================
+# DOCKER
+# =========================
+.docker/
+
+# =========================
+# TEST OUTPUTS
+# =========================
+reports/
+test-results/
+
+# =========================
+# ARCHIVES
+# =========================
+*.zip
+*.tar
+*.gz
+
+# =========================
+# SECURITY
+# =========================
+secrets/
+private/
+keys/
+
+# =========================
+# OPTIONAL:
+# IGNORE PROJECT SOURCE FOLDERS
+# IF THIS REPOSITORY IS DOCS ONLY
+# =========================
+
+copacabana-backend/
+copacabana-payment-service/
+copacabana-ai-service/
+copacabana-frontend-admin/
+copacabana-frontend-cliente/
+copacabana-landing-page/
+Arquivos/
