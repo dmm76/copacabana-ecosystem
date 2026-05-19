@@ -311,6 +311,34 @@ The interface should feel cohesive across all applications.
 
 ---
 
+# 15.1 Calendar Dashboard Pattern
+
+Reservation dashboards, schedule views and agenda-like screens should follow the calendar dashboard pattern documented in:
+
+```text
+docs/frontend/client-calendar-dashboard-pattern.md
+```
+
+Use this pattern when a frontend screen needs to show reservations or operational events by date.
+
+Core requirements:
+- preserve a clean operational layout with light background, white cards and clear status colors
+- use a calendar grid for date-driven reservation visibility
+- keep a detail panel for the selected day or selected reservation
+- preserve horizontal scrolling on mobile calendars instead of compressing the full month into an unreadable grid
+- show loading, error, empty states and actionable feedback
+- display financial state only from backend data
+- never let the frontend confirm payment, settlement or reservation approval by local state
+
+This pattern applies especially to:
+- client dashboard
+- client reservations
+- new reservation date selection
+- admin reservation calendar
+- future operational agenda screens
+
+---
+
 # 16. Frontend Security
 
 Frontend applications must:

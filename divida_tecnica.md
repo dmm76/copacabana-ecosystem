@@ -149,3 +149,58 @@ Suportar:
 ## 👨‍💻 Responsável
 
 Douglas Monquero
+
+---
+
+# Divida Tecnica - Modulo Financeiro Auditavel
+
+## Data de registro
+2026-05-19
+
+## Contexto
+
+Foi criada uma primeira visao financeira no painel admin usando dados ja disponiveis nas reservas.
+
+Essa versao entrega valor operacional imediato, mas ainda nao substitui um modulo financeiro completo, conciliavel e auditavel.
+
+## Entrega atual
+
+- Tela `Financeiro` no admin.
+- Calculos derivados de `/reservas`.
+- Filtros por periodo, quadra, status financeiro e busca.
+- KPIs de recebido, em aberto, previsto ativo, creditos usados e pendencias.
+- Listas de pendencias financeiras.
+- Receita por quadra e modalidade.
+
+## Limitacao conhecida
+
+A tela atual e uma visao gerencial calculada no frontend.
+
+Ela nao deve ser tratada como fonte contabil definitiva porque:
+
+- nao possui endpoint financeiro agregado proprio;
+- nao possui conciliacao direta com Mercado Pago;
+- nao possui trilha de auditoria financeira dedicada;
+- nao modela lancamentos financeiros independentes;
+- depende do estado atual das reservas retornadas pelo backend.
+
+## Evolucao recomendada
+
+Criar modulo financeiro backend com:
+
+- endpoint agregado por periodo;
+- lancamentos financeiros;
+- conciliacao Pix/Mercado Pago;
+- historico de creditos;
+- estornos e cancelamentos;
+- fechamento de caixa;
+- exportacao financeira;
+- auditoria de alteracoes;
+- permissoes especificas para visao financeira;
+- logs seguros de eventos financeiros.
+
+## Prioridade
+
+Media/Alta.
+
+A visao frontend atende operacao inicial. O backend financeiro dedicado deve ser priorizado antes de usar a area como relatorio contabil oficial.
