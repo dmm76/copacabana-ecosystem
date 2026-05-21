@@ -292,6 +292,8 @@ Rules:
 | `PAYMENT-ARCHITECTURE.md` | Financial architecture and Pix flows |
 | `API-STANDARDS.md` | API conventions and standards |
 | `SECURITY-GUIDELINES.md` | Security policies and rules |
+| `SECURITY-ROADMAP.md` | Future security hardening plan |
+| `docs/security/current-security-posture.md` | Current security posture summary |
 | `BACKEND-GUIDELINES.md` | Backend development standards |
 | `FRONTEND-GUIDELINES.md` | Frontend development standards |
 | `ENVIRONMENT-STANDARDS.md` | Environment variable conventions |

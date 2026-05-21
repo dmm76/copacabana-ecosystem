@@ -419,6 +419,10 @@ Operational procedures should prioritize:
 
 Security should evolve incrementally.
 
+Operational planning documents:
+- `SECURITY-ROADMAP.md`
+- `docs/security/current-security-posture.md`
+
 Current priorities:
 - JWT hardening
 - webhook validation
